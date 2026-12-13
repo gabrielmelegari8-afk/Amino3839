@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6c3df4">
+  <title>Comunidades</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="tela-login" class="tela">
+    <h1>Bem-vindo</h1>
+    <button id="btn-google">Entrar com Google</button>
+    <p class="ou">ou</p>
+    <input id="login-email" type="email" placeholder="E-mail">
+    <input id="login-senha" type="password" placeholder="Senha">
+    <button id="btn-entrar">Entrar</button>
+    <button id="btn-ir-cadastro" class="link">Criar conta</button>
+    <p id="erro-login" class="erro"></p>
+  </div>
+
+  <div id="tela-cadastro" class="tela escondido">
+    <h1>Criar conta</h1>
+    <input id="cad-nome" type="text" placeholder="Nome">
+    <input id="cad-nascimento" type="date">
+    <select id="cad-genero">
+      <option value="">Gênero</option>
+      <option>Masculino</option>
+      <option>Feminino</option>
+      <option>Não binário</option>
+      <option>Outros</option>
+    </select>
+    <input id="cad-email" type="email" placeholder="E-mail">
+    <input id="cad-senha" type="password" placeholder="Senha (mín. 5 letras e 1 número)">
+    <button id="btn-cadastrar">Cadastrar</button>
+    <button id="btn-voltar-login" class="link">Já tenho conta</button>
+    <p id="erro-cad" class="erro"></p>
+  </div>
+
+  <div id="tela-perfil" class="tela escondido">
+    <h1>Complete seu perfil</h1>
+    <input id="perf-nome" type="text" placeholder="Nome">
+    <input id="perf-nascimento" type="date">
+    <select id="perf-genero">
+      <option value="">Gênero</option>
+      <option>Masculino</option>
+      <option>Feminino</option>
+      <option>Não binário</option>
+      <option>Outros</option>
+    </select>
+    <button id="btn-salvar-perfil">Continuar</button>
+    <p id="erro-perfil" class="erro"></p>
+  </div>
+
+  <div id="tela-app" class="escondido">
+    <header>
+      <input id="busca" type="search" placeholder="Buscar comunidades ou #hashtags">
+      <button id="btn-sair" class="link">Sair</button>
+    </header>
+    <main id="lista-comunidades"></main>
+    <section id="tela-comunidade" class="escondido">
+      <button id="btn-voltar" class="link">← Voltar</button>
+      <h2 id="com-nome"></h2>
+      <p id="com-desc"></p>
+      <p id="com-tags" class="tags"></p>
+      <div id="com-acao"></div>
+      <div id="com-mural" class="escondido">
+        <textarea id="post-texto" placeholder="Escreva algo..."></textarea>
+        <button id="btn-postar">Publicar</button>
+        <div id="lista-posts"></div>
+      </div>
+    </section>
+    <button id="btn-nova-com" class="fab">+ Comunidade</button>
+  </div>
+
+  <div id="modal-nova" class="modal escondido">
+    <div class="modal-caixa">
+      <h2>Nova comunidade</h2>
+      <input id="nova-nome" type="text" placeholder="Nome">
+      <textarea id="nova-desc" placeholder="Descrição"></textarea>
+      <input id="nova-tags" type="text" placeholder="Hashtags separadas por vírgula (ex: dragon ball, goku, anime)">
+      <label><input id="nova-privada" type="checkbox"> Comunidade privada (entrada só por solicitação)</label>
+      <label><input id="nova-sensivel" type="checkbox"> Tema sensível (só maiores de 17 anos)</label>
+      <button id="btn-criar-com">Criar</button>
+      <button id="btn-cancelar-com" class="link">Cancelar</button>
+      <p id="erro-nova" class="erro"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
