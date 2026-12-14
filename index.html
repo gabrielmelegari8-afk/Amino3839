@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- LOGIN -->
   <div id="tela-login" class="tela">
     <h1>Bem-vindo</h1>
     <button id="btn-google">Entrar com Google</button>
@@ -20,6 +21,7 @@
     <p id="erro-login" class="erro"></p>
   </div>
 
+  <!-- CADASTRO -->
   <div id="tela-cadastro" class="tela escondido">
     <h1>Criar conta</h1>
     <input id="cad-nome" type="text" placeholder="Nome">
@@ -38,6 +40,7 @@
     <p id="erro-cad" class="erro"></p>
   </div>
 
+  <!-- COMPLETAR PERFIL -->
   <div id="tela-perfil" class="tela escondido">
     <h1>Complete seu perfil</h1>
     <input id="perf-nome" type="text" placeholder="Nome">
@@ -53,38 +56,92 @@
     <p id="erro-perfil" class="erro"></p>
   </div>
 
+  <!-- APP -->
   <div id="tela-app" class="escondido">
     <header>
       <input id="busca" type="search" placeholder="Buscar comunidades ou #hashtags">
       <button id="btn-sair" class="link">Sair</button>
     </header>
+
     <main id="lista-comunidades"></main>
+
+    <!-- COMUNIDADE -->
     <section id="tela-comunidade" class="escondido">
-      <button id="btn-voltar" class="link">← Voltar</button>
-      <h2 id="com-nome"></h2>
-      <p id="com-desc"></p>
-      <p id="com-tags" class="tags"></p>
+      <div class="com-topo">
+        <button id="btn-voltar" class="link">← Voltar</button>
+        <img id="com-foto" class="com-foto escondido" alt="">
+        <h2 id="com-nome"></h2>
+        <p id="com-desc"></p>
+        <p id="com-tags" class="tags"></p>
+      </div>
       <div id="com-acao"></div>
-      <div id="com-mural" class="escondido">
-        <textarea id="post-texto" placeholder="Escreva algo..."></textarea>
-        <button id="btn-postar">Publicar</button>
-        <div id="lista-posts"></div>
+
+      <div id="com-conteudo" class="escondido">
+        <div class="abas">
+          <button id="aba-mural" class="aba ativa">Mural</button>
+          <button id="aba-chats" class="aba">Chats</button>
+        </div>
+
+        <div id="painel-mural">
+          <textarea id="post-texto" placeholder="Escreva algo..."></textarea>
+          <button id="btn-postar">Publicar</button>
+          <div id="lista-posts"></div>
+        </div>
+
+        <div id="painel-chats" class="escondido">
+          <button id="btn-novo-chat">+ Novo chat</button>
+          <div id="lista-chats"></div>
+        </div>
       </div>
     </section>
+
+    <!-- SALA DE CHAT -->
+    <section id="tela-chat" class="escondido">
+      <div class="chat-topo">
+        <button id="btn-voltar-chat" class="link">← Voltar</button>
+        <img id="chat-foto" class="chat-foto escondido" alt="">
+        <div>
+          <h3 id="chat-nome"></h3>
+          <small id="chat-desc"></small>
+        </div>
+      </div>
+      <div id="chat-mensagens"></div>
+      <div class="chat-envio">
+        <input id="chat-texto" type="text" placeholder="Mensagem...">
+        <button id="btn-enviar">Enviar</button>
+      </div>
+    </section>
+
     <button id="btn-nova-com" class="fab">+ Comunidade</button>
   </div>
 
+  <!-- MODAL: NOVA COMUNIDADE -->
   <div id="modal-nova" class="modal escondido">
     <div class="modal-caixa">
       <h2>Nova comunidade</h2>
       <input id="nova-nome" type="text" placeholder="Nome">
       <textarea id="nova-desc" placeholder="Descrição"></textarea>
+      <input id="nova-foto" type="url" placeholder="Link da foto (opcional)">
       <input id="nova-tags" type="text" placeholder="Hashtags separadas por vírgula (ex: dragon ball, goku, anime)">
       <label><input id="nova-privada" type="checkbox"> Comunidade privada (entrada só por solicitação)</label>
       <label><input id="nova-sensivel" type="checkbox"> Tema sensível (só maiores de 17 anos)</label>
       <button id="btn-criar-com">Criar</button>
       <button id="btn-cancelar-com" class="link">Cancelar</button>
       <p id="erro-nova" class="erro"></p>
+    </div>
+  </div>
+
+  <!-- MODAL: NOVO CHAT -->
+  <div id="modal-chat" class="modal escondido">
+    <div class="modal-caixa">
+      <h2>Novo chat</h2>
+      <input id="chat-novo-nome" type="text" placeholder="Nome do chat">
+      <textarea id="chat-novo-desc" placeholder="Descrição"></textarea>
+      <input id="chat-novo-foto" type="url" placeholder="Link da foto (opcional)">
+      <label><input id="chat-novo-privado" type="checkbox"> Chat privado (só quem for adicionado entra)</label>
+      <button id="btn-criar-chat">Criar chat</button>
+      <button id="btn-cancelar-chat" class="link">Cancelar</button>
+      <p id="erro-chat" class="erro"></p>
     </div>
   </div>
 
